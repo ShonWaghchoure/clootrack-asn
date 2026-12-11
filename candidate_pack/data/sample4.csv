@@ -1,0 +1,6 @@
+review_id,date,city,platform,rating,review_text
+SAMPLE4-001,2026-12-11,New York,ios,2,The map sent the courier to the wrong entrance and I had to call twice.
+SAMPLE4-002,2026-12-10,Philadelphia,android,3,The order arrived in 34 minutes and the app showed the correct status.
+SAMPLE4-003,2026-12-09,New York,android,1,The app logged me out while I was trying to change my delivery address.
+SAMPLE4-004,2026-12-08,Philadelphia,ios,4,Changing the delivery instructions was easy and the courier followed them.
+SAMPLE4-005,2026-12-07,New York,ios,2,Prices changed between the menu and payment screen.

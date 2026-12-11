@@ -1,0 +1,6 @@
+review_id,date,city,platform,rating,review_text
+SAMPLE5-001,2026-12-11,Atlanta,android,2,The screen reader skips the address field so I cannot finish placing an order.
+SAMPLE5-002,2026-12-10,Nashville,ios,1,My reward points disappeared after the order was marked delivered.
+SAMPLE5-003,2026-12-09,Atlanta,ios,2,I cancelled the monthly plan but was billed again this morning.
+SAMPLE5-004,2026-12-08,Nashville,android,5,The courier noticed my note about the side entrance and delivered right to the door.
+SAMPLE5-005,2026-12-07,Atlanta,android,3,!!!

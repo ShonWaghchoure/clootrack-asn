@@ -1,0 +1,6 @@
+review_id,date,city,platform,rating,review_text
+SAMPLE2-001,2026-12-11,Chicago,ios,2,"Support replied quickly, but my refund still has not arrived after ten days."
+SAMPLE2-002,2026-12-10,Miami,android,1,I was charged twice for one order and the payment history is confusing.
+SAMPLE2-003,2026-12-09,Boston,ios,2,The checkout screen froze when I tried to use my saved card.
+SAMPLE2-004,2026-12-08,Chicago,android,5,The refund was back in my account the next morning and the status updates were clear.
+SAMPLE2-005,2026-12-07,Miami,ios,3,The charge is correct but I cannot tell which order it belongs to.

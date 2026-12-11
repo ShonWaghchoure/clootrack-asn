@@ -1,0 +1,82 @@
+# One command (`docker compose up --build`) starts the complete demo stack.
+# The API uses host port ${API_PORT:-8000}; the UI uses ${WEB_PORT:-3000}.
+x-backend-environment: &backend-environment
+  DATABASE_URL: postgres://${POSTGRES_USER:-reviews}:${POSTGRES_PASSWORD:-reviews_dev_password}@db:5432/${POSTGRES_DB:-reviews}
+  CLASSIFY_STALE_AFTER_SECONDS: ${CLASSIFY_STALE_AFTER_SECONDS:-900}
+
+x-backend-volumes: &backend-volumes
+  - ./backend:/app
+  - ../data/reviews.csv:/app/sample-data/reviews.csv:ro
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-reviews}
+      POSTGRES_USER: ${POSTGRES_USER:-reviews}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reviews_dev_password}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    env_file: .env          # create it first: cp .env.example .env
+    volumes: *backend-volumes
+    restart: unless-stopped
+    environment:
+      <<: *backend-environment
+      SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA:-1}
+      SAMPLE_REVIEWS_CSV: /app/sample-data/reviews.csv
+    command:
+      - sh
+      - -c
+      - >-
+        python manage.py migrate --noinput &&
+        python manage.py seed_sample_reviews &&
+        exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2).read()"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+
+  worker:
+    build: ./backend
+    env_file: .env
+    volumes: *backend-volumes
+    restart: unless-stopped
+    environment: *backend-environment
+    command: ["python", "manage.py", "process_jobs", "--loop"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+
+volumes:
+  postgres_data:

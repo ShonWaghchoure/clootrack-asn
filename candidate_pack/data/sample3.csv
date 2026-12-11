@@ -1,0 +1,6 @@
+review_id,date,city,platform,rating,review_text
+SAMPLE3-001,2026-12-11,San Diego,android,1,The salad was warm and wilted when it arrived.
+SAMPLE3-002,2026-12-10,San Jose,ios,2,One item was missing from the bag and support has not answered my message.
+SAMPLE3-003,2026-12-09,Sacramento,android,5,Everything was fresh and the packaging kept the drinks from spilling.
+SAMPLE3-004,2026-12-08,San Diego,ios,2,The soup container leaked all over the rest of the order.
+SAMPLE3-005,2026-12-07,San Jose,android,4,The meal tasted good, though the portion was smaller than I expected.

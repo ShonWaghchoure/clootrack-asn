@@ -1,0 +1,6 @@
+review_id,date,city,platform,rating,review_text
+SAMPLE1-001,2026-12-10,Austin,android,2,"The courier was polite, but my delivery arrived two hours late and tracking stopped updating."
+SAMPLE1-002,2026-12-09,Seattle,ios,2,My package arrived crushed even though the outer bag looked fine.
+SAMPLE1-003,2026-12-08,Portland,android,5,The order arrived on time and the courier followed my drop-off instructions.
+SAMPLE1-004,2026-12-07,Denver,ios,2,The delivery fee appeared only at checkout and made the order much more expensive.
+SAMPLE1-005,2026-12-06,Austin,android,3,hmm
