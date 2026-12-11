@@ -15,7 +15,7 @@
 | Prompt 9 — Quality and reliability pass | **COMPLETE** (backend suite, clean migrations, sample evaluation, CSV/1000-row/live export verified; Docker and browser blocked) | 2026-12-11 |
 | Prompt 10 — Final submission preparation | **COMPLETE** (readme, ignore rules, Docker startup command, and final audit updated; Docker daemon/live browser remain blocked) | 2026-12-11 |
 | Final runtime and Gemini verification | **COMPLETE** (PostgreSQL Compose stack healthy; 67 backend tests passed; live Gemini sample job completed) | 2026-12-11 |
-| Next — GitHub publication | **WAITING** | Need the destination GitHub repository URL; local commit can be prepared meanwhile |
+| Next — GitHub publication | **WAITING** | Destination configured; GitHub write authentication is required to push local `main` |
 
 > **Current state:** The Docker/PostgreSQL and live-provider limitations recorded in the historical Prompt 9/10 snapshots below were later resolved. The Compose app is running at `http://localhost:3000`; health returns `ok` for the application/database and `llm_configured: true`. The live `sample1.csv` Gemini job completed (5/5 processed, 0 failed, 8 classifications). The most recent verification and sample fixture updates are recorded in the final sections below.
 
@@ -643,6 +643,15 @@ Validation parsed all five files as UTF-8 CSV, checked the exact header order, r
 - Gemini is now live-verified for this five-review job. No key values are recorded here.
 
 **Next step:** upload `sample2.csv` through `sample5.csv` one at a time; do not re-upload `sample1.csv` because its reviews are already stored.
+
+## GitHub publication handoff
+
+- Initialized the workspace repository on branch `main`; committed the submission as `2a0f481` (`Prepare Zesto Review Insights submission`).
+- Staged 83 project files, including source, tests, docs, sample datasets, and `PROJECT_CONTEXT.md`. Verified `candidate_pack/starter/.env` is ignored/not staged, generated artifacts are excluded, and no known API-key patterns occur in staged files.
+- Configured `origin` as the user-provided `https://github.com/ShonWaghchoure/clootrack-asn.git`. The GitHub repository exists and is public, but has no branches yet.
+- Push is **not complete**: unauthenticated GitHub receive-pack returned HTTP 401 and the Git transport attempt timed out. No remote branch or successful push was confirmed.
+
+**Next exact task:** authenticate GitHub locally, then run `git push -u origin main` from the workspace. Do not send a token or password in chat.
 
 ### Tests and results
 
